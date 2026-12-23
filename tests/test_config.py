@@ -1,4 +1,4 @@
-from llm_evals.config import TICKERS
+from stock_forecast_evals.config import TICKERS
 
 
 def test_mvp_has_ten_unique_tickers():

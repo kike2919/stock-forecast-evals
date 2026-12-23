@@ -1,47 +1,49 @@
-# llm-evals
+# stock-forecast-evals
 
-Analista de IA para acciones de EE. UU. que registra cada predicción antes de conocer el resultado y luego mide sus aciertos y errores.
+An AI analyst for US stocks that records every forecast before the outcome is known, then measures what it got right and wrong.
 
-> **Estado:** estructura inicial. Los módulos aún no tienen funcionalidad.
+> **Status:** initial scaffolding. The modules have no functionality yet.
 
-## Qué hará el MVP
+## What the MVP will do
 
-- Seguir 10 acciones con datos de cierre diario: AAPL, MSFT, NVDA, AMZN, GOOGL, JPM, JNJ, XOM, WMT y CAT.
-- Generar un informe por acción con hechos, inferencias, riesgos y fuentes.
-- Estimar la probabilidad de que cada acción supere al S&P 500 en 5 sesiones.
-- Comparar los resultados con un modelo estadístico simple.
+- Track 10 stocks using daily closing data: AAPL, MSFT, NVDA, AMZN, GOOGL, JPM, JNJ, XOM, WMT and CAT.
+- Write a report for each stock with facts, inferences, risks and sources.
+- Estimate the probability that each stock will outperform the S&P 500 over 5 trading sessions.
+- Compare the results with a simple statistical model.
 
-No opera con dinero real ni da recomendaciones personalizadas.
+It does not trade real money or give personalized recommendations.
 
-## Arquitectura
+## Architecture
 
 `collector` → `indicators` → `agent` → `evaluator`
 
-- **`collector`**: obtiene precios e informes oficiales.
-- **`indicators`**: hace los cálculos con código comprobable.
-- **`agent`**: interpreta los datos y emite predicciones con fuentes.
-- **`evaluator`**: puntúa las predicciones vencidas.
+- **`collector`**: fetches prices and official company filings.
+- **`indicators`**: runs the calculations in testable code.
+- **`agent`**: interprets the data and issues forecasts with sources.
+- **`evaluator`**: scores forecasts once their horizon has passed.
 
-Los datos se guardarán en SQLite, dentro de `data/`, que no se sube al repositorio.
+Data will be stored in SQLite under `data/`, whose contents are not committed.
 
-## Desarrollo
+## Development
 
-Requiere [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
+uv run ruff check .
+uv run ruff format --check .
 uv run pytest
 ```
 
-Cuando se conecten las fuentes reales, copia `.env.example` a `.env` y añade tus claves.
+Once real data sources are connected, copy `.env.example` to `.env` and add your keys.
 
-## Fases
+## Roadmap
 
-1. Datos e indicadores
-2. Agente y registro de predicciones
-3. Panel y evaluador
-4. Tres meses de uso real
+1. Data and indicators
+2. Agent and forecast log
+3. Dashboard and evaluator
+4. Three months of real-world use
 
-## Aviso
+## Disclaimer
 
-Proyecto experimental con fines informativos. No es asesoramiento de inversión.
+This is an experimental project for informational purposes only. It is not investment advice.
