@@ -1,7 +1,7 @@
 [project]
-name = "llm-evals"
+name = "stock-forecast-evals"
 version = "0.1.0"
-description = "Analista de IA para acciones de EE. UU. con predicciones registradas y evaluadas"
+description = "AI analyst for US stocks that records its forecasts up front and scores them afterwards"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
@@ -13,4 +13,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP"]

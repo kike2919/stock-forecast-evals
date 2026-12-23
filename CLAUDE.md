@@ -6,6 +6,7 @@ Analista de IA para acciones de EE. UU. con predicciones registradas y evaluadas
 
 - Instalar: `uv sync`
 - Pruebas: `uv run pytest`
+- Lint y formato: `uv run ruff check .` y `uv run ruff format --check .`
 - Añadir dependencia: `uv add <paquete>`
 
 ## Integridad de las predicciones
@@ -36,5 +37,5 @@ Analista de IA para acciones de EE. UU. con predicciones registradas y evaluadas
 
 ## Estilo
 
-- Documentación e interfaz en español; identificadores de código en inglés.
+- README y descripción del repo en inglés; interfaz y demás documentación en español; identificadores de código en inglés.
 - Python 3.12, SQLite y las mínimas dependencias posibles.
